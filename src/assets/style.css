@@ -1,0 +1,67 @@
+/* Tailwind CSS imports */
+/* @import 'tailwindcss' layer(base); */
+@import 'tailwindcss';
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+/* Tailwind helper */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* Untuk scroll bar horizontal */
+.overflow-x-auto::-webkit-scrollbar {
+  width: 12px; /* Lebar scroll bar */
+  height: 7px;
+}
+
+/* Atur warna latar belakang scroll thumb menjadi putih dengan opasitas 50% */
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background-color: rgba(189, 180, 180, 0.5); /* Warna putih dengan opasitas 50% */
+  border: 2px solid rgba(153, 151, 151, 0.1); /* Hapus border pada thumb */
+  border-radius: 6px; /* Bulatkan sudut thumb */
+}
+
+/* Atur warna latar belakang scroll track menjadi putih dengan opasitas 50% (opsional) */
+.overflow-auto::-webkit-scrollbar-track {
+  background-color: rgba(87, 87, 87, 0); /* Warna putih dengan opasitas 50% */
+  border-radius: 6px; /* Bulatkan sudut track */
+}
+/* Untuk scroll bar vertikal */
+::-webkit-scrollbar {
+  width: 7px; /* Lebar scroll bar sesuaikan dengan preferensi Anda */
+  opacity: 0; /* Sembunyikan scroll bar secara default */
+  transition: opacity 0.2s ease; /* Animasi opacity */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(174, 174, 174, 0.7); /* Warna latar belakang thumb scroll */
+  border-radius: 5px; /* Bentuk thumb scroll */
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent; /* Warna latar belakang track scroll (transparan) */
+}
+
+body::-webkit-scrollbar {
+  width: 10px; /* Lebar scroll bar sesuaikan dengan preferensi Anda */
+  opacity: 0; /* Sembunyikan scroll bar secara default */
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease; /* Animasi width dan opacity */
+}
+
+body::-webkit-scrollbar:hover {
+  width: 12px; /* Lebar scroll bar saat dihover, sesuaikan dengan preferensi Anda */
+  opacity: 1; /* Tampilkan scroll bar saat dihover */
+  cursor: grab;
+}
